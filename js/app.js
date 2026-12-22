@@ -133,7 +133,7 @@
   const ICON_MENU = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   const ICON_CLOSE = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   const ICON_LOCK = '<svg class="ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
-  const lock = (t) => `<span class="lock" title="${esc(t)}" aria-label="gesperrt">${ICON_LOCK}</span>`;
+  const lock = (t) => `<span class="lock" role="img" title="${esc(t)}" aria-label="gesperrt">${ICON_LOCK}</span>`;
 
   const routes = {};
   function route(path, fn) { routes[path] = fn; }
