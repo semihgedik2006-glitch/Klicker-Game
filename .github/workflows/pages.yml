@@ -22,7 +22,7 @@ jobs:
       - name: Nur App-Dateien ausliefern
         run: |
           mkdir _site
-          cp -r index.html css js icon.svg manifest.json sw.js _site/
+          cp -r index.html css js icons icon.svg manifest.json sw.js _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
