@@ -30,6 +30,7 @@ const { chromium } = require('playwright'); const path = require('path'); const 
   const html = fs.readFileSync(path.resolve(__dirname, '..', 'index.html'), 'utf8'); const app = fs.readFileSync(path.resolve(__dirname, '..', 'js/app.js'), 'utf8');
   const csp = (html.match(/Content-Security-Policy" content="([^"]+)"/) || [])[1] || '';
   ok('CSP: script-src nur self, connect-src nur self und api.anthropic.com, object-src none', /script-src 'self';/.test(csp) && /connect-src 'self' https:\/\/api\.anthropic\.com;/.test(csp) && /object-src 'none'/.test(csp) && !/unsafe-eval/.test(csp));
+  ok('Suchmaschinen: Seite bittet um noindex', /<meta name="robots" content="noindex, nofollow">/.test(html));
   ok('Export und Sitzungsspeicher lassen den Schlüssel weg', /JSON\.stringify\(\{ \.\.\.S, apiKey: '' \}, null, 2\)/.test(app) && /localStorage\.setItem\(KEY, JSON\.stringify\(\{ \.\.\.S, apiKey: '' \}\)\)/.test(app));
   // Fremde Eingaben werden escaped: Antwort mit Markup landet als Text im Drill
   await go('#/einwaende/budget');
