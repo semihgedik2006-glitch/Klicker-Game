@@ -158,6 +158,8 @@ button, .btn { touch-action: manipulation; }
 .callout.selbst li { margin-bottom: .4em; }
 .callout.mitnehmen { margin-bottom: 18px; }
 .callout.mitnehmen a { margin-left: 6px; }
+.callout.mitnehmen .modulstand { margin: 0; }
+.callout.mitnehmen .bar { margin: 8px 0 12px; }
 .callout.vertiefen div + div { margin-top: 6px; }
 
 .tag { display: inline-block; font-size: .75rem; font-weight: 500; padding: 1px 7px; border-radius: var(--radius-sm); border: 1px solid var(--line-strong); color: var(--text-2); line-height: 1.5; }

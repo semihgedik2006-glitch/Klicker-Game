@@ -519,6 +519,7 @@
     const qp = quizPassed(lid); const reps = S.reports[lid] || [];
     const next = k.lektionen[i + 1];
     const vf = S.vorfragen[lid]; const ab = S.abruf[lid]; const done = lessonDone(lid);
+    const fertig = k.lektionen.filter(x => lessonDone(x.id)).length;
     const brauchtVorfrage = !!l.vorfrage && !vf && !done;
     const brauchtAbruf = !!l.kernpunkte && !ab && !done;
     return `
@@ -527,7 +528,7 @@
       <article class="lesson">
         <div class="eyebrow">Lektion ${k.nr}.${i + 1} · ${l.dauer} Lesen · plus Quiz und Aufgabe</div>
         <h1>${esc(l.titel)}</h1>
-        ${done && l.kernpunkte ? `<div class="callout study mitnehmen"><div class="label">Abgeschlossen am ${new Date(S.lessonsDone[lid]).toLocaleDateString('de-DE')}</div><strong>Mitnehmen:</strong> ${esc(l.kernpunkte[0])} ${next ? `<a href="#/lektion/${k.id}/${next.id}">Weiter mit ${k.nr}.${i + 2} ${esc(next.titel)}</a>` : `<a href="#/pruefung/${k.id}">Zur Modulprüfung</a>`}</div>` : ''}
+        ${done && l.kernpunkte ? `<div class="callout study mitnehmen"><div class="label">Abgeschlossen am ${new Date(S.lessonsDone[lid]).toLocaleDateString('de-DE')}</div><p class="modulstand"><strong>${fertig} von ${k.lektionen.length} Lektionen in Modul ${k.nr} geschafft</strong></p><div class="bar" aria-hidden="true"><div class="bar-fill" style="width:${Math.round(fertig / k.lektionen.length * 100)}%"></div></div><strong>Mitnehmen:</strong> ${esc(l.kernpunkte[0])} ${next ? `<a href="#/lektion/${k.id}/${next.id}">Weiter mit ${k.nr}.${i + 2} ${esc(next.titel)}</a>` : `<a href="#/pruefung/${k.id}">Zur Modulprüfung</a>`}</div>` : ''}
         ${l.lernziele ? `<div class="callout ziele"><div class="label">Nach dieser Lektion kannst du</div><ul>${l.lernziele.map(z => `<li>${esc(z)}</li>`).join('')}</ul></div>` : ''}
         ${l.vorfrage ? `<section class="card vorfrage ${vf ? 'done' : ''}"><div class="eyebrow">Bevor du liest</div><p class="q">${esc(l.vorfrage)}</p>
           ${vf ? `<div class="log-entry"><div class="meta">Deine Antwort vor dem Lesen</div><div class="body">${esc(vf.text)}</div></div>` : `<p class="muted small-note">Ein Satz aus dem Bauch. Falsch liegen ist erlaubt.</p><form class="vorfrage-form" data-lid="${lid}"><textarea class="journal" rows="3" aria-label="Deine Antwort auf die Vorab-Frage" placeholder="Ich vermute, dass …"></textarea><div class="btn-row"><button class="btn primary small" type="submit">Antwort festhalten und lesen</button></div></form>`}</section>` : ''}
@@ -1280,8 +1281,8 @@
 
   route('journal', () => `<section class="hero small"><div class="eyebrow">Ich</div><h1>Journal & Beweisbuch</h1><p class="lead">Erfolgsprotokoll, Beweisbuch und Ablehnungstagebuch.</p></section>
     <div class="two-col">
-      <div class="card"><h3>Erfolgsprotokoll</h3><form class="j-add" data-book="erfolg"><textarea class="journal" rows="2" aria-label="Neuer Eintrag im Erfolgsprotokoll" placeholder="Was habe ich heute geschafft? (drei Einträge pro Abend)"></textarea><div class="btn-row"><button class="btn small primary">Eintragen</button></div></form>${jList('erfolg')}</div>
-      <div class="card"><h3>Beweisbuch</h3><form class="j-add" data-book="beweis"><textarea class="journal" rows="2" aria-label="Neuer Eintrag im Beweisbuch" placeholder="Beleg: Zahl, Zitat eines Kunden, Abschluss, Feedback…"></textarea><div class="btn-row"><button class="btn small primary">Eintragen</button></div></form>${jList('beweis')}</div>
+      <div class="card"><h3>Erfolgsprotokoll</h3><form class="j-add" data-book="erfolg"><textarea class="journal" rows="2" aria-label="Neuer Eintrag im Erfolgsprotokoll" placeholder="Was habe ich heute geschafft? (drei Einträge pro Abend)"></textarea><div class="btn-row"><button class="btn small">Eintragen</button></div></form>${jList('erfolg')}</div>
+      <div class="card"><h3>Beweisbuch</h3><form class="j-add" data-book="beweis"><textarea class="journal" rows="2" aria-label="Neuer Eintrag im Beweisbuch" placeholder="Beleg: Zahl, Zitat eines Kunden, Abschluss, Feedback…"></textarea><div class="btn-row"><button class="btn small">Eintragen</button></div></form>${jList('beweis')}</div>
     </div>
     <div class="card"><h3>Ablehnungstagebuch (ABCDE)</h3><form class="j-nein">
       <label>A · Auslöser: Was ist passiert?<textarea class="journal" name="a" rows="2" required></textarea></label>
@@ -1305,7 +1306,7 @@
       <label class="check-inline"><input type="checkbox" name="keySession" ${S.keySession ? 'checked' : ''}> Schlüssel nur für diese Sitzung merken. Er liegt dann im Sitzungsspeicher des Tabs statt dauerhaft im Browser und ist nach dem Schließen weg.</label>
       <p class="muted">${window.Konto ? window.Konto.schluesselHinweis() : 'Bleibt in diesem Browser und geht nur an api.anthropic.com.'} Schlüssel gibt es unter console.anthropic.com.</p>
       <label>Modell <select name="model">${['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'].map(m => `<option ${S.model === m ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
-      <div class="btn-row"><button class="btn primary" type="submit">Speichern</button><button class="btn ghost" type="button" data-act="test-key">Verbindung testen</button></div>
+      <div class="btn-row"><button class="btn" type="submit">Speichern</button><button class="btn ghost" type="button" data-act="test-key">Verbindung testen</button></div>
     </form>
     <div class="card"><div class="eyebrow">Daten</div><p class="muted">${konto() ? 'Liegt in diesem Browser und in deinem Konto.' : 'Alles liegt lokal in diesem Browser.'}</p>
       <div class="btn-row"><button class="btn" data-act="export">Fortschritt exportieren (JSON)</button><label class="btn ghost">Importieren <input type="file" id="import-file" accept="application/json" hidden></label></div></div>
